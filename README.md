@@ -38,3 +38,12 @@ the INT0_vect interrupt function will run -
 At 16 Mhz clock with 1024 prescaling,
 One timer tick will take (1/(16*10^6))*1024 seconds or 0.000064 seconds.
 Total Time interval = Number of ticks * time taken per tick.
+
+The 8 bit TIMER2 is used as a delay between each ECHO measurement and Pulse Generation.
+The Pause() function initialises Counter and begins Counter at 1024 Prescaling.
+As TIMER2 counts in a 8 bit register, It will overflow after it reaches 255.
+256 ticks will take 0.000064*256 seconds or 0.016384 seconds.
+The TIMER2_OVF_vect interrupt function will be performed when the 8 bit counter overflows.
+
+The Counter is made to overflow 4 times between each measurement iteration. 
+This Provides 0.016384*4 seconds or 0.065536 (Approximately 65 milliseconds) of delay.
