@@ -14,3 +14,27 @@ Speed of an Ultrasound wave = 340 m/s.
 
 distance = ((340*time)/2);
 The Distance must be halved as the wave travels to obstacle and back.
+
+The Initial 10 microsecond pulse is sent by using the 8 bit Timer0 with the Compare Match Interrupt.
+TCCR0A is configured to toggle the OC0A pin (PD6), to toggle whenever the Timer-Counter value (TCNT0) is the same as the value stored in the OCR0A register.
+At 16 Mhz clock without Prescaling,
+One timer tick will take 1/(16*10^6) seconds or 0.0000000625 seconds.
+160 timer ticks will take 0.00001 seconds or 10 Microseconds.
+
+The sendPulse() function will -
+1) Force Output Compare Match by writing 1 to the FOC0A bit and hence toggling the PD6 pin to high.
+2) Initialise TCT0 or counter register to 0.
+3) Start TIMER0 without prescaling.
+
+When 10 Microseconds have passed, the TIMER0_COMPA_vect interrupt function will run and toggle the PD6 pinn back to low and stop the TIMER0 Counter.
+
+The EICRA register is configured to run an interrupt function whenever any logical state change (High to low or Low to High) is detected on the PD2 pin.
+When the sensor raises the ECHO pin high, 
+the INT0_vect interrupt function will run -
+1) Check whether the function was triggered by pin Rising edge or Falling edge with the help of EchoFlag.
+2) If on Rising Edge, Initialises the 16 bit TIMER1 and Starts the Counter at 1024 Prescaling.
+3) If on Falling edge, Stops the Counter, Calculates Time interval, distance and switches LED on or off.
+
+At 16 Mhz clock with 1024 prescaling,
+One timer tick will take (1/(16*10^6))*1024 seconds or 0.000064 seconds.
+Total Time interval = Number of ticks * time taken per tick.
