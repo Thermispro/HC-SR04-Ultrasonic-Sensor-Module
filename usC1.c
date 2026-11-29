@@ -73,6 +73,7 @@ int main()
 		sendPulse();
 		Pause();
 		while(delayCount < 4);
+		delayCount = 0;
 		TCCR2B = 0;
 	}
 	return 0;
