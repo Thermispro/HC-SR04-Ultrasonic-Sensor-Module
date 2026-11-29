@@ -27,7 +27,7 @@ void sendPulse()
 }
 ISR(TIMER0_COMPA_vect)
 {
-	TCCR0B = TCCR0B & ~(1 << CS00);
+	TCCR0B = 0;
 }
 ISR(INT0_vect)
 {
