@@ -26,7 +26,7 @@ The sendPulse() function will -
 2) Initialise TCT0 or counter register to 0.
 3) Start TIMER0 without prescaling.
 
-When 10 Microseconds have passed, the TIMER0_COMPA_vect interrupt function will run and toggle the PD6 pinn back to low and stop the TIMER0 Counter.
+When 10 Microseconds have passed, the TIMER0_COMPA_vect interrupt function will run and toggle the PD6 pin back to low and stop the TIMER0 Counter.
 
 The EICRA register is configured to run an interrupt function whenever any logical state change (High to low or Low to High) is detected on the PD2 pin.
 When the sensor raises the ECHO pin high, 
